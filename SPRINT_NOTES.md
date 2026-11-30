@@ -1,1 +1,1 @@
-Notre spring goal est de créer la première version de l'application pour permettre un accès basique aux événements, que ce soit pour les élèves ou les admins. Nos deux clés de deux tickets Jira sont CCG2-17 et CCG2-15
+Notre spring goal est de créer la première version de l'application pour permettre un accès basique aux événements, que ce soit pour les élèves ou les admins. Cette branche metnionne la clé CCG2-17
