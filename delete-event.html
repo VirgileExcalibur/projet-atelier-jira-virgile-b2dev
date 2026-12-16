@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supprimer un événement | CampusConnect</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+        color: #172554;
+        background: #f3f6fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 48px 20px;
+      }
+
+      main {
+        width: min(100%, 680px);
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #475569;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 5vw, 2.4rem);
+      }
+
+      .intro {
+        margin: 12px 0 24px;
+        color: #475569;
+        line-height: 1.5;
+      }
+
+      form {
+        display: grid;
+        gap: 20px;
+        padding: 28px;
+        border: 1px solid #dbe3ef;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgb(23 37 84 / 6%);
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      label {
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid #b8c4d6;
+        border-radius: 7px;
+        padding: 11px 12px;
+        color: #172554;
+        font: inherit;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #3156c8;
+        outline: 3px solid rgb(49 86 200 / 18%);
+      }
+
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .note {
+        margin: 0;
+        color: #475569;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      button {
+        justify-self: start;
+        border: 0;
+        border-radius: 7px;
+        padding: 12px 18px;
+        background: #3156c8;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #2444a8;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #93aaf7;
+        outline-offset: 3px;
+      }
+
+      .confirm {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .confirm input {
+        width: auto;
+      }
+
+      #form-status,
+      #mail-status {
+        margin: 0;
+        color: #334155;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 32px 16px;
+        }
+
+        form {
+          padding: 20px;
+        }
+
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">CampusConnect · Espace administrateur</p>
+      <h1>Supprimer un événement</h1>
+      <p class="intro">Vérifiez les informations de l’événement avant de le supprimer.</p>
+
+      <form id="delete-event-form">
+        <div class="field">
+          <label for="event-name">Nom de l’événement</label>
+          <input id="event-name" name="name" type="text" value="Tournoi de foot" readonly />
+        </div>
+
+        <div class="field">
+          <label for="event-description">Description</label>
+          <textarea id="event-description" name="description" readonly>Tournoi ouvert à tous les étudiants du campus.</textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="event-date">Date</label>
+            <input id="event-date" name="date" type="date" value="2027-01-15" readonly />
+          </div>
+          <div class="field">
+            <label for="event-time">Heure</label>
+            <input id="event-time" name="time" type="time" value="14:00" readonly />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="event-location">Lieu</label>
+          <input id="event-location" name="location" type="text" value="Gymnase du campus" readonly />
+        </div>
+
+        <div class="field">
+          <label for="event-capacity">Nombre de places</label>
+          <input id="event-capacity" name="capacity" type="number" value="100" readonly />
+        </div>
+
+        <label class="confirm">
+          <input id="confirm-delete" type="checkbox" required />
+          Je confirme la suppression de cet événement
+        </label>
+
+        <p class="note">Maquette : l’événement est un exemple et aucun vrai mail n’est envoyé.</p>
+        <button type="submit">Supprimer l’événement</button>
+      </form>
+
+      <p id="form-status" role="status" aria-live="polite"></p>
+      <p id="mail-status"></p>
+    </main>
+
+    <script>
+      const form = document.querySelector("#delete-event-form");
+
+      form.addEventListener("submit", (event) => {
+        // Empêche la page de se recharger
+        event.preventDefault();
+
+        const nom = document.querySelector("#event-name").value;
+
+        // Retire l'événement de la page
+        form.remove();
+
+        document.querySelector("#form-status").textContent =
+          "L’événement « " + nom + " » a été supprimé.";
+
+        // Simulation : un vrai mail demande un serveur
+        document.querySelector("#mail-status").textContent =
+          "Simulation : un mail d’annulation serait envoyé aux étudiants inscrits.";
+      });
+    </script>
+  </body>
+</html>
