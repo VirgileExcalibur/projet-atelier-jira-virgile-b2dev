@@ -6,11 +6,25 @@ CampusConnect est une plateforme destinée aux étudiants pour découvrir les é
 
 L'objectif du projet est de proposer une application Agile permettant aux étudiants de consulter les événements et aux administrateurs de les gérer.
 
+## Sprint Goal
+
+Créer la première version de l'application pour permettre un accès basique aux événements, pour les élèves comme pour les admins.
+
+Suivi du Sprint : [projet Jira CampusConnect](https://virgile-b2dev.atlassian.net/jira/software/projects/CCG2/summary)
+
 ## État réel du projet
 
 Le projet est actuellement en phase de **conception**.
 
-Les espaces de documentation et le backlog Agile sont en cours de structuration. Les fichiers HTML et JavaScript présents dans le dépôt sont actuellement vides ou en préparation : aucune fonctionnalité finale ne doit être considérée comme développée ou disponible.
+Les espaces de documentation et le backlog Agile sont en cours de structuration. Trois maquettes de pages sont disponibles :
+
+| Ticket | Page | État |
+| --- | --- | --- |
+| CCG2-15 | `create-event.html` | Maquette : l'événement n'est pas enregistré |
+| CCG2-19 | `edit-event.html` | Maquette : les modifications ne sont pas enregistrées |
+| CCG2-20 | `delete-event.html` | Maquette : événement d'exemple, mail d'annulation simulé |
+
+Les autres fichiers (`index.html` et le dossier `js`) sont encore vides. Il n'y a pas encore de serveur ni de base de données : aucune fonctionnalité finale ne doit être considérée comme développée ou disponible.
 
 ## Fonctionnalités envisagées
 
