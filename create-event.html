@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Créer un événement | CampusConnect</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+        color: #172554;
+        background: #f3f6fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 48px 20px;
+      }
+
+      main {
+        width: min(100%, 680px);
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #475569;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 5vw, 2.4rem);
+      }
+
+      .intro {
+        margin: 12px 0 24px;
+        color: #475569;
+        line-height: 1.5;
+      }
+
+      form {
+        display: grid;
+        gap: 20px;
+        padding: 28px;
+        border: 1px solid #dbe3ef;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgb(23 37 84 / 6%);
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      label {
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid #b8c4d6;
+        border-radius: 7px;
+        padding: 11px 12px;
+        color: #172554;
+        font: inherit;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #3156c8;
+        outline: 3px solid rgb(49 86 200 / 18%);
+      }
+
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .note {
+        margin: 0;
+        color: #475569;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      button {
+        justify-self: start;
+        border: 0;
+        border-radius: 7px;
+        padding: 12px 18px;
+        background: #3156c8;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #2444a8;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #93aaf7;
+        outline-offset: 3px;
+      }
+
+      #form-status {
+        margin: 0;
+        color: #334155;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 32px 16px;
+        }
+
+        form {
+          padding: 20px;
+        }
+
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">CampusConnect · Espace administrateur</p>
+      <h1>Créer un événement</h1>
+      <p class="intro">Renseignez les informations principales pour préparer un événement universitaire.</p>
+
+      <form id="create-event-form">
+        <div class="field">
+          <label for="event-name">Nom de l’événement</label>
+          <input id="event-name" name="name" type="text" placeholder="Ex. Soirée de rentrée" required />
+        </div>
+
+        <div class="field">
+          <label for="event-description">Description</label>
+          <textarea id="event-description" name="description" placeholder="Présentez l’événement en quelques mots." required></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="event-date">Date</label>
+            <input id="event-date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="event-time">Heure</label>
+            <input id="event-time" name="time" type="time" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="event-location">Lieu</label>
+          <input id="event-location" name="location" type="text" placeholder="Ex. Amphithéâtre A" required />
+        </div>
+
+        <div class="field">
+          <label for="event-capacity">Nombre de places</label>
+          <input id="event-capacity" name="capacity" type="number" min="1" step="1" placeholder="Ex. 100" required />
+        </div>
+
+        <p class="note">Maquette de formulaire : les informations ne sont pas encore enregistrées.</p>
+        <button type="submit">Créer l’événement</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script>
+      document.querySelector("#create-event-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.querySelector("#form-status").textContent =
+          "Formulaire vérifié. L’enregistrement des événements n’est pas encore disponible.";
+      });
+    </script>
+  </body>
+</html>
